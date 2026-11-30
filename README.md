@@ -112,6 +112,16 @@ Le site dispose maintenant de trois fichiers **publics** : `artists.json` (artis
 
 Les trois catalogues de production restent volontairement vides tant que les contenus ne sont pas confirmés.
 
+## Fonctions du portail public
+
+- **Sorties** : recherche par titre ou artiste, filtre par format, sorties à venir en tête avec compte à rebours.
+- **Actualités** : six à la fois avec « voir plus » ; une actualité peut être rattachée à un artiste et apparaît sur sa fiche.
+- **Fiche artiste** : liens Apple Music, Deezer, SoundCloud, Bandcamp et TikTok en plus des liens existants, bouton de partage, description et données structurées générées à partir des seuls champs publics.
+- **Candidature** : formulaire qui ouvre la messagerie du visiteur avec un e-mail prérempli. Le site n'envoie et ne conserve rien.
+- **Contrôle du catalogue** : `node scripts/validate-catalog.mjs`, lancé aussi par la CI.
+
+Tant que les catalogues sont vides, seuls le formulaire de candidature et le contrôle sont visibles ou actifs.
+
 ## Publication d'un artiste sur le site
 
 Le fichier `artists.json` contient uniquement des données **publiques et approuvées**. Par défaut, il contient un tableau vide.

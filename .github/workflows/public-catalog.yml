@@ -15,4 +15,6 @@ jobs:
       - name: Check JavaScript module syntax
         run: node --check assets/records-data.js
       - name: Test public roster, releases and news
-        run: node --test tests/catalog-public.test.mjs
+        run: node --test tests/catalog-public.test.mjs tests/catalog-tools.test.mjs
+      - name: Validate committed catalogs
+        run: node scripts/validate-catalog.mjs
