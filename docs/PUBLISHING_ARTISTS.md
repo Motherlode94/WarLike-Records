@@ -66,8 +66,17 @@ Le booléen `published` est obligatoire. Les actualités non validées ne sont p
 ## 5. Tests et mise en ligne
 
 ```sh
-node --test tests/catalog-public.test.mjs
+node scripts/validate-catalog.mjs
+node --test tests/catalog-public.test.mjs tests/catalog-tools.test.mjs
 ```
+
+`validate-catalog.mjs` signale, entrée par entrée, un `slug` invalide ou en double, un lien qui n'est pas en https, une date mal formée, une sortie rattachée à un artiste absent ou non publié, ou un `published` manquant. La CI le lance à chaque PR.
+
+Champs facultatifs supplémentaires :
+
+- artiste : `appleMusic`, `deezer`, `soundcloud`, `bandcamp`, `tiktok` (adresses https) ;
+- actualité : `artistSlug` pour l'afficher aussi sur la fiche de l'artiste ;
+- une sortie dont la `date` est dans le futur est affichée en tête avec la mention « À venir ».
 
 La branche `main` est connectée au projet Cloudflare Pages `warlike-records`. Tester d'abord la branche de prévisualisation, vérifier la page artiste et les liens externes, puis fusionner après validation.
 
