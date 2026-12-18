@@ -196,3 +196,7 @@ Le futur système administratif devra prévoir authentification, rôles, accès 
 ---
 
 **WarLike Records — une direction, plusieurs voix, des univers indépendants.**
+
+## Version et politique de sécurité
+
+Version 0.1.0 (`package.json`). Le site est servi avec la politique de `_headers` : scripts de ce site uniquement ; les images du catalogue viennent d'adresses HTTPS. Les scripts des pages vivent dans `page-index.js`, `page-artist.js` et `page-admin.js`. `npm test` lance tous les tests, dont `tests/policy.test.mjs`.
