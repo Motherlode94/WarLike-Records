@@ -1,0 +1,11 @@
+{
+  "name": "warlike-records",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site du label WarLike Records et son administration privée",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-catalog.mjs"
+  },
+  "type": "module"
+}

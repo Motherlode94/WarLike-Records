@@ -21,8 +21,11 @@ test('external links require HTTPS',()=>{
 test('date formatting never exposes arbitrary markup',()=>{assert.equal(shortDate('invalid'),'');assert.match(shortDate('2026-11-18'),/2026/)});
 test('public catalogs start empty and pages are connected',()=>{
  for(const name of ['artists','releases','news'])assert.deepEqual(JSON.parse(readFileSync(new URL('../'+name+'.json',import.meta.url),'utf8')),[]);
- const home=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const profile=readFileSync(new URL('../artist.html',import.meta.url),'utf8');
+ // The scripts of the pages live in page-*.js (the security policy only allows scripts served as files).
+ const home=readFileSync(new URL('../page-index.js',import.meta.url),'utf8');
+ const profile=readFileSync(new URL('../page-artist.js',import.meta.url),'utf8');
+ assert.match(readFileSync(new URL('../index.html',import.meta.url),'utf8'),/<script type="module" src="\.\/page-index\.js"><\/script>/);
+ assert.match(readFileSync(new URL('../artist.html',import.meta.url),'utf8'),/<script type="module" src="\.\/page-artist\.js"><\/script>/);
  assert.match(home,/catalog\('artists'\)/);
  assert.match(home,/catalog\('releases'\)/);
  assert.match(home,/catalog\('news'\)/);

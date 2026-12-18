@@ -1,0 +1,6 @@
+# Records : le code vient de ce site. Les images (portraits, pochettes) viennent d'adresses HTTPS inscrites au catalogue.
+# 'unsafe-inline' ne concerne que les styles, écrits dans les pages.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
